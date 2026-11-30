@@ -234,3 +234,10 @@ body{padding-bottom:68px;}
   #site-player-bar .spb-title{font-size:12px;}
   #site-player-bar .spb-status{font-size:10.5px;}
 }
+
+/* News story body (Content Manager output) */
+.article-body img{max-width:100%;height:auto;border-radius:12px;margin:20px 0}
+.article-body h2,.article-body h3{margin:32px 0 12px;line-height:1.25}
+.article-body a{color:inherit;text-decoration:underline}
+.article-body blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:4px solid currentColor;opacity:.85}
+.article-body ul,.article-body ol{padding-left:22px}

@@ -7,17 +7,28 @@ public_folder: "/assets/images/uploads"
 
 site_url: https://spiritfm.co.ug
 display_url: https://spiritfm.co.ug
+logo_url: /assets/images/spirit-fm-logo-pink.png
+
+# Clean web addresses for new stories
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
 
 collections:
   - name: "news"
     label: "News"
+    label_singular: "News story"
+    description: "Write a story, add a photo, then click Publish. It goes live on spiritfm.co.ug/news.html within about a minute."
     folder: "content/news"
     create: true
     slug: "{{slug}}"
     identifier_field: title
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} — {{date}}"
     fields:
-      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Headline", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-      - { label: "Image URL (optional)", name: "image", widget: "string", required: false }
-      - { label: "Summary (shown on News list page)", name: "summary", widget: "text" }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Photo", name: "image", widget: "image", required: false, hint: "Upload a photo (landscape works best) or paste an image link." }
+      - { label: "Summary", name: "summary", widget: "text", hint: "One or two sentences shown on the News page." }
+      - { label: "Story", name: "body", widget: "markdown" }

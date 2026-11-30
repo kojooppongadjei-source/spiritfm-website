@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { marked } = require('marked');
 
 const ROOT = __dirname;
 const NEWS_DIR = path.join(ROOT, 'content', 'news');
@@ -141,7 +142,7 @@ ${FOOTER}
 function buildNewsPost(p) {
   const outDir = path.join(ROOT, 'news', p.slug);
   fs.mkdirSync(outDir, { recursive: true });
-  const bodyHtml = p.body.split(/\n\n+/).map(para => `<p>${escapeHtml(para)}</p>`).join('\n      ');
+  const bodyHtml = marked.parse(p.body);
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,7 +164,7 @@ ${NAV('news')}
 <section>
   <div class="wrap" style="max-width:760px;">
     ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" style="border-radius:16px;margin-bottom:32px;width:100%;">` : ''}
-    <div style="font-size:16.5px;color:#333;line-height:1.7;">
+    <div class="article-body" style="font-size:16.5px;color:#333;line-height:1.7;">
       ${bodyHtml}
     </div>
     <p style="margin-top:40px;"><a href="/news.html" class="btn btn-outline" style="border-color:rgba(11,11,12,.2);color:var(--ink);">← Back to News</a></p>
